@@ -1,81 +1,100 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/functions" as *;
 
-
 .stack-card {
-    position: absolute;
-    top: 0;
-    right: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+
+  background: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: rem(-8px) rem(12px) rem(24px) rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  .card-image {
     width: 100%;
-    height: 100%;
-    
-    background: #ffffff;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    box-shadow: rem(-8px) rem(12px) rem(24px) rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-    .card-image {
+    height: 50%;
+    img {
       width: 100%;
-      height: 50%;
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
+      height: 100%;
+      object-fit: cover;
     }
-
-    .card-body {
-      padding: 1.25rem;
-      .inside-card {
-        font-size: 1rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        letter-spacing: 0.05em;
-      }
-     .card-info {
-        font-size: 0.85rem;
-        color: #555;
-        line-height: 1.4;
-      }
-    }
-
-    
-    &:nth-child(5) { z-index: 5; transform: translate(0, 0); }
-    &:nth-child(4) { z-index: 4; transform: translate(rem(-20px), rem(-15px)); }
-    &:nth-child(3) { z-index: 3; transform: translate(rem(-40px), rem(-30px)); }
-    &:nth-child(2) { z-index: 2; transform: translate(rem(-60px), rem(-45px)); }
-    &:nth-child(1) { z-index: 1; transform: translate(rem(-80px), rem(-60px)); }
-
-    &:hover {
-      box-shadow: rem(-12px) rem(20px) rem(30px) rgba(0, 0, 0, 0.2);
-    }
-      &.active {
-      z-index: 10;
-          transform: translate(0, 0) scale(1.02);
-            }
   }
 
+  .card-body {
+    padding: 1.25rem;
+    .inside-card {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .card-info {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.4;
+    }
+  }
 
+  &:nth-child(5) {
+    z-index: 5;
+    transform: translate(0, 0);
+  }
 
+  &:nth-child(4) {
+    z-index: 4;
+    transform: translate(rem(-15px), rem(-10px));
+  }
 
+  &:nth-child(3) {
+    z-index: 3;
+    transform: translate(rem(-30px), rem(-20px));
+  }
+
+  &:nth-child(2) {
+    z-index: 2;
+    transform: translate(rem(-45px), rem(-30px));
+  }
+
+  &:nth-child(1) {
+    z-index: 1;
+    transform: translate(rem(-60px), rem(-40px));
+  }
+
+  &.active {
+    z-index: 10;
+    transform: translate(0, 0) scale(1.02);
+  }
+
+  &:hover {
+    box-shadow: rem(-12px) rem(20px) rem(30px) rgba(0, 0, 0, 0.2);
+  }
+  &.active {
+    z-index: 10;
+    transform: translate(0, 0) scale(1.02);
+  }
+}
 
 .subs-card {
   flex: 1;
   min-width: 16rem;
   max-width: 22rem;
-  border: .0625rem solid $color-border;
+  border: 0.0625rem solid $color-border;
   border-radius: 0.75rem;
   background: $color-bg;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
-    transform: translateY(-.25rem);
+    transform: translateY(-0.25rem);
     box-shadow: 0 rem(10px) rem(20px) rgba(0, 0, 0, 0.08);
   }
-
-
-
 
   &.popular {
     border-color: $color-primary;
@@ -110,8 +129,8 @@
     width: 100%;
     text-align: center;
 
-      &.disabled {
-        opacity: 0.5;
-      }
+    &.disabled {
+      opacity: 0.5;
     }
   }
+}

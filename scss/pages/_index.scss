@@ -1,619 +1,602 @@
 @use "../abstracts/variables" as *;
-@use '../abstracts/mixins' as *;
+@use "../abstracts/mixins" as *;
 @use "../abstracts/functions" as *;
 
-.main-heading{
-    text-align: center;
-   
+.main-heading {
+  text-align: center;
 }
-.heading{
-    text-align:center;
-     margin-bottom: 5rem;
-
+.heading {
+  text-align: center;
+  margin-bottom: 5rem;
 }
-
 
 .Subscription {
-    min-height: 100vh;
-    background: $color-pricing-bg;
+  min-height: 100vh;
+  background: $color-pricing-bg;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: rem(50px) rem(20px);
+  margin-bottom: rem(50px);
+
+  .section-title {
+    color: $color-white;
+    margin-bottom: rem(40px);
+    font-size: rem(30px);
+    text-align: center;
+  }
+
+  .price-section {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: rem(25px);
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: rem(950px);
+    margin-bottom: rem(20px);
+  }
+
+  .price-section-card {
+    background: $color-card-bg;
+    width: rem(275px);
+    padding: rem(30px) rem(25px) rem(25px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: rem(50px) rem(20px);
-    margin-bottom: rem(50px);
-   
- 
-    .section-title {
+    position: relative;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(rem(-8px));
+      box-shadow: 0 rem(15px) rem(40px) rgba(0, 0, 0, 0.15);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: rem(-6px);
+      left: rem(-6px);
+      width: rem(110px);
+      height: rem(110px);
+      overflow: hidden;
+      z-index: 5;
+
+      &::before,
+      &::after {
+        position: absolute;
+        content: "";
+        z-index: -1;
+        border: rem(4px) solid darken($color-premium, 20%);
+      }
+
+      &::before {
+        top: rem(-2.3px);
+        right: 7.5%;
+        border-top-color: transparent;
+        border-right-color: transparent;
+        transform: rotate(270deg);
+      }
+
+      &::after {
+        bottom: rem(9.6px);
+        left: rem(-1.77px);
+        border-bottom-color: transparent;
+        border-left-color: transparent;
+        transform: rotate(-268deg);
+      }
+
+      .Ribbon-span {
+        position: absolute;
+        width: rem(160px);
+        padding: rem(8px) 0;
+        background-color: $color-premium;
         color: $color-white;
-        margin-bottom: rem(40px);
-        font-size: rem(30px);
+        font-size: rem(9px);
+        font-weight: 700;
+        letter-spacing: rem(1px);
         text-align: center;
+        transform: rotate(-45deg);
+        left: rem(-32px);
+        top: rem(22px);
+        box-shadow: 0 rem(4px) rem(10px) rgba(0, 0, 0, 0.1);
+      }
     }
- 
-    .price-section {
-        display: flex;
-        justify-content: center;
-        align-items: stretch;
-        gap: rem(25px);
-        flex-wrap: wrap;
-        width: 100%;
-        max-width: rem(950px);
-        margin-bottom: rem(20px);
-    }
- 
-    .price-section-card {
-        background: $color-card-bg;
-        width: rem(275px);
-        padding: rem(30px) rem(25px) rem(25px);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+
+    .price-tag {
+      position: relative;
+      width: rem(100px);
+      height: rem(100px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: rem(20px);
+      z-index: 1;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: rem(4px);
+        border-radius: 50%;
+        z-index: -1;
+      }
+
+      .price-currency,
+      .price-amount {
         position: relative;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
- 
-        &:hover {
-            transform: translateY(rem(-8px));
-            box-shadow: 0 rem(15px) rem(40px) rgba(0, 0, 0, 0.15);
-        }
- 
-        .ribbon {
-            position: absolute;
-            top: rem(-6px);
-            left: rem(-6px);
-            width: rem(110px);
-            height: rem(110px);
-            overflow: hidden;
-            z-index: 5;
- 
-            &::before,
-            &::after {
-                position: absolute;
-                content: '';
-                z-index: -1;
-                border: rem(4px) solid darken($color-premium, 20%);
- 
-            }
- 
-            &::before {
-                top: rem(-2.3px);
-                right: 7.5%;
-                border-top-color: transparent;
-                border-right-color: transparent;
-                transform: rotate(270deg);
-            }
- 
-            &::after {
-                bottom: rem(9.6px);
-                left: rem(-1.77px);
-                border-bottom-color: transparent;
-                border-left-color: transparent;
-                transform: rotate(-268deg);
-            }
- 
-            .Ribbon-span {
-                position: absolute;
-                width: rem(160px);
-                padding: rem(8px) 0;
-                background-color: $color-premium;
-                color: $color-white;
-                font-size: rem(9px);
-                font-weight: 700;
-                letter-spacing: rem(1px);
-                text-align: center;
-                transform: rotate(-45deg);
-                left: rem(-32px);
-                top: rem(22px);
-                box-shadow: 0 rem(4px) rem(10px) rgba(0, 0, 0, 0.1);
-            }
-        }
- 
-        .price-tag {
-            position: relative;
-            width: rem(100px);
-            height: rem(100px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: rem(20px);
-            z-index: 1;
- 
-            &::before {
-                content: '';
-                position: absolute;
-                inset: rem(4px);
-                border-radius: 50%;
-                z-index: -1;
-            }
- 
-            .price-currency,
-            .price-amount {
-                position: relative;
-                z-index: 2;
-                color: $color-white;
-            }
- 
-            .price-currency {
-                font-size: rem(14px);
-                font-weight: 600;
-                margin-top: rem(-15px);
-                margin-right: rem(2px);
-            }
- 
-            .price-amount {
-                font-size: rem(34px);
-                font-weight: 700;
-            }
-        }
- 
-        .price-tag-heading {
-            font-size: rem(16px);
-            font-weight: 700;
-            color: $color-text-main;
-            margin-bottom: rem(20px);
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
- 
-            &::before,
-            &::after {
-                content: '';
-                flex: 1;
-                height: rem(1px);
-                margin: 0 rem(10px);
-            }
-        }
- 
-        .price-content {
-            width: 100%;
-            margin-bottom: rem(30px);
- 
-            .detail-points {
-                display: flex;
-                align-items: center;
-                font-size: rem(11px);
-                color: $color-text-main;
-                padding: rem(10px) 0;
-                font-weight: 600;
- 
-                .feature-text {
-                    flex-grow: 1;
-                    text-align: left;
-                }
- 
-                .icon {
-                    font-size: rem(12px);
-                    font-weight: 900;
-                }
- 
-                .check {
-                    color: $color-ultimate;
-                }
- 
-                .cross {
-                    color: $color-cross;
-                }
-            }
-        }
- 
-        .price-btn {
-            padding: rem(10px) 0;
-            width: rem(140px);
-            border-radius: rem(25px);
-            background: transparent;
-            font-size: rem(13px);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: auto;
-        }
- 
-        &.basic {
-            .price-tag {
-                border: rem(2px) solid rgba($color-basic, 0.4);
- 
-                &::before {
-                    background-color: $color-basic;
-                }
-            }
- 
-            .price-tag-heading::before,
-            .price-tag-heading::after {
-                background: rgba($color-basic, 0.3);
-            }
- 
-            .price-btn {
-                border: rem(2px) solid $color-basic;
-                color: $color-basic;
- 
-                &:hover {
-                    background: $color-basic;
-                    color: $color-white;
-                }
-            }
-        }
- 
-        &.premium {
-            .price-tag {
-                border: rem(2px) solid rgba($color-premium, 0.4);
- 
-                &::before {
-                    background-color: $color-premium;
-                }
-            }
- 
-            .price-tag-heading::before,
-            .price-tag-heading::after {
-                background: rgba($color-premium, 0.3);
-            }
- 
-            .price-btn {
-                background: transparent;
-                border: rem(2px) solid $color-premium;
-                color: $color-premium;
- 
-                &:hover {
-                    background: $color-premium;
-                    color: $color-white;
-                }
-            }
-        }
- 
-        &.ultimate {
-            .price-tag {
-                border: rem(2px) solid rgba($color-ultimate, 0.4);
- 
-                &::before {
-                    background-color: $color-ultimate;
-                }
-            }
- 
-            .price-tag-heading::before,
-            .price-tag-heading::after {
-                background: rgba($color-ultimate, 0.3);
-            }
- 
-            .price-btn {
-                border: rem(2px) solid $color-ultimate;
-                color: $color-ultimate;
- 
-                &:hover {
-                    background: $color-ultimate;
-                    color: $color-white;
-                }
-            }
-        }
+        z-index: 2;
+        color: $color-white;
+      }
+
+      .price-currency {
+        font-size: rem(14px);
+        font-weight: 600;
+        margin-top: rem(-15px);
+        margin-right: rem(2px);
+      }
+
+      .price-amount {
+        font-size: rem(34px);
+        font-weight: 700;
+      }
     }
+
+    .price-tag-heading {
+      font-size: rem(16px);
+      font-weight: 700;
+      color: $color-text-main;
+      margin-bottom: rem(20px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &::before,
+      &::after {
+        content: "";
+        flex: 1;
+        height: rem(1px);
+        margin: 0 rem(10px);
+      }
+    }
+
+    .price-content {
+      width: 100%;
+      margin-bottom: rem(30px);
+
+      .detail-points {
+        display: flex;
+        align-items: center;
+        font-size: rem(11px);
+        color: $color-text-main;
+        padding: rem(10px) 0;
+        font-weight: 600;
+
+        .feature-text {
+          flex-grow: 1;
+          text-align: left;
+        }
+
+        .icon {
+          font-size: rem(12px);
+          font-weight: 900;
+        }
+
+        .check {
+          color: $color-ultimate;
+        }
+
+        .cross {
+          color: $color-cross;
+        }
+      }
+    }
+
+    .price-btn {
+      padding: rem(10px) 0;
+      width: rem(140px);
+      border-radius: rem(25px);
+      background: transparent;
+      font-size: rem(13px);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+
+    &.basic {
+      .price-tag {
+        border: rem(2px) solid rgba($color-basic, 0.4);
+
+        &::before {
+          background-color: $color-basic;
+        }
+      }
+
+      .price-tag-heading::before,
+      .price-tag-heading::after {
+        background: rgba($color-basic, 0.3);
+      }
+
+      .price-btn {
+        border: rem(2px) solid $color-basic;
+        color: $color-basic;
+
+        &:hover {
+          background: $color-basic;
+          color: $color-white;
+        }
+      }
+    }
+
+    &.premium {
+      .price-tag {
+        border: rem(2px) solid rgba($color-premium, 0.4);
+
+        &::before {
+          background-color: $color-premium;
+        }
+      }
+
+      .price-tag-heading::before,
+      .price-tag-heading::after {
+        background: rgba($color-premium, 0.3);
+      }
+
+      .price-btn {
+        background: transparent;
+        border: rem(2px) solid $color-premium;
+        color: $color-premium;
+
+        &:hover {
+          background: $color-premium;
+          color: $color-white;
+        }
+      }
+    }
+
+    &.ultimate {
+      .price-tag {
+        border: rem(2px) solid rgba($color-ultimate, 0.4);
+
+        &::before {
+          background-color: $color-ultimate;
+        }
+      }
+
+      .price-tag-heading::before,
+      .price-tag-heading::after {
+        background: rgba($color-ultimate, 0.3);
+      }
+
+      .price-btn {
+        border: rem(2px) solid $color-ultimate;
+        color: $color-ultimate;
+
+        &:hover {
+          background: $color-ultimate;
+          color: $color-white;
+        }
+      }
+    }
+  }
 }
 
-
-
- 
 .blog-flex {
-    background-color: $color-white;
-    font-family: Arial, Helvetica, sans-serif;
-    color: $color-text-main;
-    padding: rem(40px) rem(20px);
- 
-    .mag-container {
-        max-width: $container-max;
-        margin: 0 auto;
+  background-color: $color-white;
+  font-family: Arial, Helvetica, sans-serif;
+  color: $color-text-main;
+  padding: rem(40px) rem(20px);
+
+  .mag-container {
+    max-width: $container-max;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: rem(18px);
+    font-weight: 500;
+    margin-bottom: rem(20px);
+  }
+
+  .overlay-card {
+    position: relative;
+    overflow: hidden;
+    @include image-overlay-gradient;
+
+    .overlay-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
     }
- 
-   
-    .section-title {
-        font-size: rem(18px);
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: rem(25px);
+      color: $color-white;
+      z-index: 3;
+      @include flex-column;
+      justify-content: flex-end;
+
+      .card-date {
+        font-size: rem(11px);
+        margin-bottom: rem(5px);
+      }
+
+      .card-title {
+        font-size: rem(15px);
         font-weight: 500;
-        margin-bottom: rem(20px);
+        line-height: 1.4;
+        margin: 0;
+        @include text-clamp(2);
+      }
     }
- 
-  
+  }
+
+  .mag-featured {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gap-standard;
+    margin-bottom: rem(40px);
+
     .overlay-card {
-        position: relative;
-        overflow: hidden;
-        @include image-overlay-gradient;
- 
-        .overlay-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            z-index: 1;
-        }
- 
-        .card-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: rem(25px);
-            color: $color-white;
-            z-index: 3;
-            @include flex-column;
-            justify-content: flex-end;
-           
-            .card-date {
-                font-size: rem(11px);
-                margin-bottom: rem(5px);
-            }
-           
-            .card-title {
-                font-size: rem(15px);
-                font-weight: 500;
-                line-height: 1.4;
-                margin: 0;
-                @include text-clamp(2);
-            }
-        }
+      flex: 1 1 calc(50% - (#{$gap-standard} / 2));
+      min-width: rem(300px);
+      height: rem(250px);
     }
- 
-   
-    .mag-featured {
+  }
+
+  .mag-split-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gap-large;
+
+    .recent-posts {
+      flex: 1 1 calc(66.666% - (#{$gap-large} / 2));
+      min-width: rem(320px);
+
+      .large-hero {
+        height: rem(350px);
+        margin-bottom: $gap-standard;
+        width: 100%;
+
+        .card-title {
+          font-size: rem(18px);
+        }
+      }
+
+      .recent-small-grid {
         display: flex;
         flex-wrap: wrap;
         gap: $gap-standard;
-        margin-bottom: rem(40px);
-       
-        .overlay-card {
 
-            flex: 1 1 calc(50% - (#{$gap-standard} / 2));
-            min-width: rem(300px); 
-            height: rem(250px);
+        .recent-item {
+          flex: 1 1 calc(50% - (#{$gap-standard} / 2));
+          min-width: rem(220px);
+
+          .recent-img {
+            width: 100%;
+            height: rem(150px);
+            object-fit: cover;
+            display: block;
+            margin-bottom: rem(10px);
+          }
+
+          .recent-date {
+            font-size: rem(11px);
+            color: $color-text-muted;
+            display: block;
+            margin-bottom: rem(5px);
+          }
+
+          .recent-title {
+            font-size: rem(14px);
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+            @include text-clamp(2);
+          }
         }
+      }
     }
- 
-   
-    .mag-split-content {
+
+    .popular-posts {
+      flex: 1 1 calc(33.333% - (#{$gap-large} / 2));
+      min-width: rem(300px);
+
+      .popular-list {
+        @include flex-column;
+        gap: $gap-standard;
+      }
+
+      .popular-item {
         display: flex;
-        flex-wrap: wrap; 
-        gap: $gap-large;
- 
-  
-        .recent-posts {
-            flex: 1 1 calc(66.666% - (#{$gap-large} / 2));
-            min-width: rem(320px); 
-           
-            .large-hero {
-                height: rem(350px);
-                margin-bottom: $gap-standard;
-                width: 100%;
- 
-                .card-title {
-                    font-size: rem(18px);
-                }
-            }
- 
-            .recent-small-grid {
-                display: flex;
-                flex-wrap: wrap;
-                gap: $gap-standard;
-               
-                .recent-item {
-                    flex: 1 1 calc(50% - (#{$gap-standard} / 2));
-                    min-width: rem(220px); 
-                   
-                    .recent-img {
-                        width: 100%;
-                        height: rem(150px);
-                        object-fit: cover;
-                        display: block;
-                        margin-bottom: rem(10px);
-                    }
- 
-                    .recent-date {
-                        font-size: rem(11px);
-                        color: $color-text-muted;
-                        display: block;
-                        margin-bottom: rem(5px);
-                    }
- 
-                    .recent-title {
-                        font-size: rem(14px);
-                        font-weight: 500;
-                        line-height: 1.4;
-                        margin: 0;
-                        @include text-clamp(2);
-                    }
-                }
-            }
-        }
- 
+        gap: rem(15px);
 
-        .popular-posts {
-            flex: 1 1 calc(33.333% - (#{$gap-large} / 2));
-            min-width: rem(300px); 
-           
-            .popular-list {
-                @include flex-column;
-                gap: $gap-standard;
-            }
- 
-            .popular-item {
-                display: flex;
-                gap: rem(15px);
- 
-                .popular-img {
-                    width: rem(80px);
-                    height: rem(80px);
-                    object-fit: cover;
-                    display: block;
-                    flex-shrink: 0;
-                }
- 
-                .popular-title {
-                    font-size: rem(13px);
-                    font-weight: 500;
-                    line-height: 1.4;
-                    margin: 0;
-                    margin-top: rem(-2px);
-                }
-            }
+        .popular-img {
+          width: rem(80px);
+          height: rem(80px);
+          object-fit: cover;
+          display: block;
+          flex-shrink: 0;
         }
+
+        .popular-title {
+          font-size: rem(13px);
+          font-weight: 500;
+          line-height: 1.4;
+          margin: 0;
+          margin-top: rem(-2px);
+        }
+      }
     }
+  }
 }
 
 .blog-grid {
-    background-color: $color-white;
-    font-family: Arial, Helvetica, sans-serif;
-    color: $color-text-main;
-    padding: rem(40px) rem(20px);
- 
-    .mag-container {
-        max-width: $container-max;
-        margin: 0 auto;
+  background-color: $color-white;
+  font-family: Arial, Helvetica, sans-serif;
+  color: $color-text-main;
+  padding: rem(40px) rem(20px);
+
+  .mag-container {
+    max-width: $container-max;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: rem(18px);
+    font-weight: 500;
+    margin-bottom: rem(20px);
+  }
+
+  .overlay-card {
+    position: relative;
+    overflow: hidden;
+    @include image-overlay-gradient;
+
+    .overlay-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
     }
- 
-    .section-title {
-        font-size: rem(18px);
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: rem(25px);
+      color: $color-white;
+      z-index: 3;
+      display: grid;
+      align-content: end;
+
+      .card-date {
+        font-size: rem(11px);
+        margin-bottom: rem(5px);
+      }
+
+      .card-title {
+        font-size: rem(15px);
         font-weight: 500;
-        margin-bottom: rem(20px);
+        line-height: 1.4;
+        margin: 0;
+        @include text-clamp(2);
+      }
     }
- 
+  }
+
+  .mag-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $gap-standard;
+    margin-bottom: rem(40px);
+
     .overlay-card {
-        position: relative;
-        overflow: hidden;
-        @include image-overlay-gradient;
- 
-        .overlay-img {
-            position: absolute;
-            top: 0;
-            left: 0;
+      height: rem(250px);
+    }
+  }
+
+  .mag-split-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $gap-large;
+
+    .recent-posts {
+      .large-hero {
+        height: rem(350px);
+        margin-bottom: $gap-standard;
+        width: 100%;
+
+        .card-title {
+          font-size: rem(18px);
+        }
+      }
+
+      .recent-small-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $gap-standard;
+
+        .recent-item {
+          .recent-img {
             width: 100%;
-            height: 100%;
+            height: rem(150px);
             object-fit: cover;
             display: block;
-            z-index: 1;
+            margin-bottom: rem(10px);
+          }
+
+          .recent-date {
+            font-size: rem(11px);
+            color: $color-text-muted;
+            display: block;
+            margin-bottom: rem(5px);
+          }
+
+          .recent-title {
+            font-size: rem(14px);
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+            @include text-clamp(2);
+          }
         }
- 
-        .card-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: rem(25px);
-            color: $color-white;
-            z-index: 3;
-            display: grid;
-            align-content: end;
-           
-            .card-date {
-                font-size: rem(11px);
-                margin-bottom: rem(5px);
-            }
-           
-            .card-title {
-                font-size: rem(15px);
-                font-weight: 500;
-                line-height: 1.4;
-                margin: 0;
-                @include text-clamp(2);
-            }
-        }
+      }
     }
- 
-   
-    .mag-featured {
+
+    .popular-posts {
+      .popular-list {
         display: grid;
-        grid-template-columns: 1fr 1fr; 
+        grid-template-columns: 1fr;
         gap: $gap-standard;
-        margin-bottom: rem(40px);
-       
-        .overlay-card {
-            height: rem(250px);
-        }
-    }
- 
-   
-    .mag-split-content {
+      }
+
+      .popular-item {
         display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: $gap-large;
- 
-        .recent-posts {
-            .large-hero {
-                height: rem(350px);
-                margin-bottom: $gap-standard;
-                width: 100%;
- 
-                .card-title {
-                    font-size: rem(18px);
-                }
-            }
- 
-           
-            .recent-small-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr; 
-                gap: $gap-standard;
-               
-                .recent-item {
-                    .recent-img {
-                        width: 100%;
-                        height: rem(150px);
-                        object-fit: cover;
-                        display: block;
-                        margin-bottom: rem(10px);
-                    }
- 
-                    .recent-date {
-                        font-size: rem(11px);
-                        color: $color-text-muted;
-                        display: block;
-                        margin-bottom: rem(5px);
-                    }
- 
-                    .recent-title {
-                        font-size: rem(14px);
-                        font-weight: 500;
-                        line-height: 1.4;
-                        margin: 0;
-                        @include text-clamp(2);
-                    }
-                }
-            }
+        grid-template-columns: rem(80px) 1fr;
+        gap: rem(15px);
+
+        .popular-img {
+          width: 100%;
+          height: rem(80px);
+          object-fit: cover;
+          display: block;
         }
- 
-        .popular-posts {
-            .popular-list {
-                display: grid;
-                grid-template-columns: 1fr; 
-                gap: $gap-standard;
-            }
- 
-            .popular-item {
-                display: grid;
-                grid-template-columns: rem(80px) 1fr; 
-                gap: rem(15px);
- 
-                .popular-img {
-                    width: 100%;
-                    height: rem(80px);
-                    object-fit: cover;
-                    display: block;
-                }
- 
-                .popular-title {
-                    font-size: rem(13px);
-                    font-weight: 500;
-                    line-height: 1.4;
-                    margin: 0;
-                    margin-top: rem(-2px);
-                }
-            }
+
+        .popular-title {
+          font-size: rem(13px);
+          font-weight: 500;
+          line-height: 1.4;
+          margin: 0;
+          margin-top: rem(-2px);
         }
+      }
     }
- 
-   
-    @media (max-width: rem(850px)) {
-        .mag-featured,
-        .mag-split-content,
-        .mag-split-content .recent-posts .recent-small-grid {
-            grid-template-columns: 1fr; 
-        }
+  }
+
+  @media (max-width: rem(850px)) {
+    .mag-featured,
+    .mag-split-content,
+    .mag-split-content .recent-posts .recent-small-grid {
+      grid-template-columns: 1fr;
     }
+  }
 }
