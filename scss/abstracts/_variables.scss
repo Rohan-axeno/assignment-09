@@ -1,0 +1,64 @@
+@use "functions" as *;
+$color-bg: #ebf3cd;
+$color-border: #000307;
+$color-text: #01142c;
+$color-primary: #6c63ff;
+
+
+
+$yellow: #f1c40f;
+$purple: #9b59b6;
+$green: #2ecc71;
+$bg-blue: #5b73f2;
+$color-premium:silver;
+$font-family: Inter, system-ui, sans-serif;
+$color-white: #ffffff;
+
+
+ 
+$container-width: rem(360px);
+$container-height: rem(520px);
+ 
+$card-width: rem(280px);
+$card-height: rem(440px);
+$card-top: rem(70px);
+$card-left: rem(80px);
+ 
+$card-image-height: rem(250px);
+$card-padding: rem(20px);
+$card-radius: rem(10px);
+ 
+$card-shadow: 0 rem(15px) rem(35px) rgba(0, 0, 0, 0.18);
+$card-hover-shadow: 0 rem(20px) rem(45px) rgba(0, 0, 0, 0.25);
+$card-active-shadow: 0 rem(25px) rem(50px) rgba(0, 0, 0, 0.28);
+ 
+$card-transition: 0.45s ease;
+$image-transition: 0.4s ease;
+ 
+$card-active-scale: 1.04;
+$image-hover-scale: 1.08;
+
+$color-pricing-bg: #6366f1;
+$color-card-bg: #ffffff;
+$color-text-main: #333333;
+$color-text-muted: #666666;
+ 
+$color-basic: #facc15;
+$color-premium: #a855f7;
+$color-ultimate: #22c55e;
+ 
+$color-cross: #ef4444;
+ 
+$pricing-card-width: rem(290px);
+$pricing-card-padding: rem(30px) rem(20px);
+$pricing-card-radius: rem(12px);
+$pricing-card-shadow: 0 rem(10px) rem(25px) rgba(0, 0, 0, 0.1);
+ 
+$badge-radius: rem(20px);
+$button-padding: rem(10px) rem(30px);
+$button-radius: rem(25px);
+ 
+
+$gap-standard: rem(20px);
+$gap-large: rem(40px);
+$container-max: rem(1100px);

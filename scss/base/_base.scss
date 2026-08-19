@@ -1,0 +1,9 @@
+@use "../abstracts/variables" as *;
+
+body {
+  min-height: 100vh;
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-family;
+}
+
